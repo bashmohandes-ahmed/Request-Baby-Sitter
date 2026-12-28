@@ -1,13 +1,23 @@
 # Request a Baby Sitter
 
-A babysitter booking website connecting families with trusted childcare, with direct chat before making an agreement.
+A babysitter request form for families in the USA and Canada. It validates
+every field in the browser before accepting a request; there is no backend
+or chat in this repository yet — submitting shows a confirmation message.
 
 ## Features
 
-- **Direct chat** — communicate with the babysitter before making an agreement.
+- **Validated request form** — hours (whole numbers, 1–1440), email, US/Canada
+  phone numbers, and country-specific ZIP / postal codes are checked in
+  `script.js`, with inline error and success messages.
 - **Safety & privacy** — designed around high standards for both families and babysitters.
 - **Flexible care** — temporary or regular childcare arrangements.
 - **Dependency-free** — plain HTML, CSS and JavaScript (`index.html`, `style.css`, `script.js`).
+
+## Tests
+
+```bash
+node --test tests/validation.test.js
+```
 
 ## Run locally
 
