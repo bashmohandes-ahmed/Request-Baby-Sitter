@@ -34,11 +34,19 @@ function submitForm(event) {
     showMsg("Please fill in all fields.", true);
     return false;
   }
+  if (name.length < 2) {
+    showMsg("Please enter your full name.", true);
+    return false;
+  }
+  if (address.length < 8) {
+    showMsg("Please enter a fuller address (street, city, state).", true);
+    return false;
+  }
   if (!isValidEmail(email)) {
     showMsg("Please enter a valid email address.", true);
     return false;
   }
-  if (isNaN(hours) || Number(hours) < 1 || Number(hours) > 1440) {
+  if (!/^\d+$/.test(hours) || Number(hours) < 1 || Number(hours) > 1440) {
     showMsg("Please enter a valid number of hours (1-1440).", true);
     return false;
   }
@@ -68,5 +76,10 @@ function showMsg(message, isError) {
   msgDiv.style.background = isError ? "#fff2f2" : "#d0f7e9";
   msgDiv.style.color = isError ? "#e74c3c" : "#219a7b";
   msgDiv.style.border = isError ? "1px solid #f7b3b3" : "1px solid #b3e6d6";
+  msgDiv.setAttribute("role", isError ? "alert" : "status");
   msgDiv.textContent = message;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { isValidUSorCanadaPhone, isValidEmail, isValidUSZip, isValidCanadaZip };
 }
